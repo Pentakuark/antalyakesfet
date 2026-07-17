@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim — Discover Antalya</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2317302c"/><text x="50" y="62" font-family="Georgia, serif" font-size="30" fill="%23b6905c" text-anchor="middle">⚙</text></svg>'>
+<script src="content.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #17302c; color: #e8e1d3; font-family: 'Jost', system-ui, sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 30px 20px 80px; }
+  h1 { font-family: Georgia, serif; font-weight: 600; color: #f6f1e7; font-size: 30px; margin: 0 0 4px; }
+  .sub { color: #93a69e; font-size: 14px; margin: 0 0 26px; }
+  h2 { font-family: Georgia, serif; color: #d3b183; font-size: 21px; margin: 36px 0 12px; border-bottom: 1px solid rgba(182,144,92,0.3); padding-bottom: 8px; }
+  .card { background: #1f3d38; border: 1px solid rgba(182,144,92,0.3); padding: 18px; }
+  .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: #b6905c; letter-spacing: 0.05em; text-transform: uppercase; }
+  input[type=text], input[type=password] { background: #17302c; border: 1px solid rgba(182,144,92,0.4); color: #e8e1d3; padding: 9px 11px; font-size: 14px; font-family: inherit; }
+  input:focus { outline: 1px solid #b6905c; }
+  button { background: #b6905c; color: #17302c; border: none; padding: 9px 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-family: inherit; }
+  button:hover { background: #d3b183; }
+  button.ghost { background: transparent; color: #d3b183; border: 1px solid rgba(182,144,92,0.5); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .slot { background: #1f3d38; border: 1px solid rgba(182,144,92,0.3); display: flex; flex-direction: column; }
+  .slot .thumb { height: 130px; position: relative; background: linear-gradient(145deg, #24453f, #1b3833); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .slot .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slot .thumb .none { color: #6f827b; font-size: 12.5px; }
+  .slot .badge { position: absolute; top: 6px; left: 6px; z-index: 2; font-size: 10.5px; letter-spacing: 0.06em; padding: 3px 8px; background: rgba(23,48,44,0.85); color: #d3b183; border: 1px solid rgba(182,144,92,0.4); }
+  .slot .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .slot .name { font-size: 14.5px; color: #f6f1e7; }
+  .slot .id { font-size: 11px; color: #6f827b; }
+  .slot .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .slot.dragover .thumb { outline: 2px dashed #b6905c; outline-offset: -6px; }
+  .msg { font-size: 12.5px; min-height: 16px; }
+  .msg.ok { color: #8fc7a5; }
+  .msg.err { color: #d97b66; }
+  .note { font-size: 13px; color: #93a69e; line-height: 1.6; }
+  .filebtn input { display: none; }
+  #log { font-size: 12.5px; color: #93a69e; white-space: pre-wrap; margin-top: 20px; max-height: 160px; overflow-y: auto; }
+  a { color: #b6905c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Discover Antalya — Yönetim Paneli</h1>
+  <p class="sub">Fotoğrafları ve rapor PDF'lerini GitHub üzerindeki yayına doğrudan gönderir. Değişiklikler kaydedildikten ~1 dakika sonra sitede görünür.</p>
+
+  <div class="card">
+    <div class="settings">
+      <label>GitHub Token (fine-grained)
+        <input type="password" id="cfg-token" placeholder="github_pat_...">
+      </label>
+      <label>Hesap
+        <input type="text" id="cfg-owner" value="Pentakuark">
+      </label>
+      <label>Depo
+        <input type="text" id="cfg-repo" placeholder="antalyakesfet">
+      </label>
+      <label>Dal (branch)
+        <input type="text" id="cfg-branch" value="main">
+      </label>
+    </div>
+    <div class="row" style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <button id="cfg-save">Ayarları Kaydet</button>
+      <button class="ghost" id="cfg-test">Bağlantıyı Sına</button>
+      <span class="msg" id="cfg-msg"></span>
+    </div>
+    <p class="note" style="margin:12px 0 0">
+      Token oluşturma: GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> → yalnızca bu depoyu seçin,
+      izinlerden <b>Contents: Read and write</b> verin. Token yalnızca bu tarayıcıda saklanır (localStorage), siteye yüklenmez ve kimseyle paylaşılmaz.
+    </p>
+  </div>
+
+  <h2>Kapak Fotoğrafı</h2>
+  <div class="grid" id="grid-hero"></div>
+
+  <h2>Gezi Rehberi Fotoğrafları</h2>
+  <p class="note">"Wikimedia" rozetli kartlarda şu an Wikimedia Commons'tan otomatik fotoğraf gösteriliyor; kendi fotoğrafınızı yüklerseniz sizinki öncelik kazanır. Fotoğrafı silerseniz Wikimedia fotoğrafına (yoksa isim kartına) geri döner.</p>
+  <div class="grid" id="grid-attr"></div>
+
+  <h2>Lezzet Fotoğrafları</h2>
+  <div class="grid" id="grid-food"></div>
+
+  <h2>Sürdürülebilirlik Raporları (PDF)</h2>
+  <div class="grid" id="grid-pdf"></div>
+
+  <div id="log"></div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://api.github.com';
+  var WIKI = { goynuk:1, phaselis:1, tahtali:1, aspendos:1, perge:1, kaleici:1, duden:1, museums:1 };
+
+  var cfg = {
+    token: localStorage.getItem('adm_token') || '',
+    owner: localStorage.getItem('adm_owner') || 'Pentakuark',
+    repo:  localStorage.getItem('adm_repo')  || '',
+    branch: localStorage.getItem('adm_branch') || 'main',
+  };
+  ['token','owner','repo','branch'].forEach(function (k) {
+    document.getElementById('cfg-' + (k === 'token' ? 'token' : k)).value = cfg[k];
+  });
+
+  function log(s) {
+    var el = document.getElementById('log');
+    el.textContent = new Date().toLocaleTimeString() + '  ' + s + '\n' + el.textContent;
+  }
+
+  function saveCfg() {
+    cfg.token = document.getElementById('cfg-token').value.trim();
+    cfg.owner = document.getElementById('cfg-owner').value.trim();
+    cfg.repo = document.getElementById('cfg-repo').value.trim();
+    cfg.branch = document.getElementById('cfg-branch').value.trim() || 'main';
+    localStorage.setItem('adm_token', cfg.token);
+    localStorage.setItem('adm_owner', cfg.owner);
+    localStorage.setItem('adm_repo', cfg.repo);
+    localStorage.setItem('adm_branch', cfg.branch);
+  }
+
+  function ghHeaders() {
+    return { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  }
+  function ghUrl(path) {
+    return API + '/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+  }
+  async function ghGetSha(path) {
+    var r = await fetch(ghUrl(path) + '?ref=' + encodeURIComponent(cfg.branch), { headers: ghHeaders() });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('GitHub okuma hatası: ' + r.status);
+    return (await r.json()).sha;
+  }
+  async function ghPut(path, base64, message) {
+    var sha = await ghGetSha(path);
+    var body = { message: message, content: base64, branch: cfg.branch };
+    if (sha) body.sha = sha;
+    var r = await fetch(ghUrl(path), { method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('Yükleme hatası ' + r.status + ': ' + (await r.text()).slice(0, 140));
+  }
+  async function ghDelete(path, message) {
+    var sha = await ghGetSha(path);
+    if (!sha) throw new Error('Dosya zaten yok');
+    var r = await fetch(ghUrl(path), { method: 'DELETE', headers: ghHeaders(),
+      body: JSON.stringify({ message: message, sha: sha, branch: cfg.branch }) });
+    if (!r.ok) throw new Error('Silme hatası ' + r.status);
+  }
+
+  document.getElementById('cfg-save').onclick = function () {
+    saveCfg();
+    setMsg('cfg-msg', 'Kaydedildi.', true);
+  };
+  document.getElementById('cfg-test').onclick = async function () {
+    saveCfg();
+    if (!cfg.token || !cfg.repo) return setMsg('cfg-msg', 'Token ve depo adı gerekli.', false);
+    try {
+      var r = await fetch(API + '/repos/' + cfg.owner + '/' + cfg.repo, { headers: ghHeaders() });
+      if (!r.ok) throw new Error(r.status === 404 ? 'Depo bulunamadı (token izni ya da ad hatalı olabilir)' : 'HTTP ' + r.status);
+      var d = await r.json();
+      setMsg('cfg-msg', 'Bağlandı: ' + d.full_name + (d.permissions && d.permissions.push ? ' (yazma izni ✓)' : ' — yazma izni YOK!'), !!(d.permissions && d.permissions.push));
+      log('Bağlantı sınandı: ' + d.full_name);
+    } catch (e) { setMsg('cfg-msg', e.message, false); }
+  };
+  function setMsg(id, text, ok) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+
+  // Görseli en fazla 1600px genişliğe küçültüp webp/jpeg olarak sıkıştır
+  function processImage(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var MAX = 1600;
+        var scale = Math.min(1, MAX / img.width);
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+          if (!blob) return reject(new Error('Görsel işlenemedi'));
+          var fr = new FileReader();
+          fr.onload = function () { resolve({ base64: fr.result.split(',')[1], size: blob.size, previewUrl: canvas.toDataURL(blob.type, 0.85) }); };
+          fr.onerror = function () { reject(new Error('Okuma hatası')); };
+          fr.readAsDataURL(blob);
+        }, 'image/webp', 0.85);
+      };
+      img.onerror = function () { reject(new Error('Bu dosya bir görsel değil')); };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result.split(',')[1]); };
+      fr.onerror = function () { reject(new Error('Okuma hatası')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function slotCard(grid, opts) {
+    // opts: { id, name, path, badge, accept, isImage }
+    var el = document.createElement('div');
+    el.className = 'slot';
+    el.innerHTML =
+      '<div class="thumb">' + (opts.badge ? '<span class="badge">' + opts.badge + '</span>' : '') +
+        '<span class="none">yükleniyor…</span></div>' +
+      '<div class="body">' +
+        '<span class="name"></span><span class="id">' + opts.path + '</span>' +
+        '<div class="row">' +
+          '<button class="filebtn ghost">Dosya Seç<input type="file" accept="' + opts.accept + '"></button>' +
+          '<button class="up" disabled>Kaydet</button>' +
+          '<button class="del ghost">Sil</button>' +
+        '</div><span class="msg"></span>' +
+      '</div>';
+    el.querySelector('.name').textContent = opts.name;
+    grid.appendChild(el);
+
+    var thumb = el.querySelector('.thumb');
+    var noneEl = el.querySelector('.none');
+    var fileInput = el.querySelector('input[type=file]');
+    var upBtn = el.querySelector('.up');
+    var delBtn = el.querySelector('.del');
+    var msg = el.querySelector('.msg');
+    var pending = null;
+
+    // Mevcut dosyayı göster (siteyle aynı sunucudan, önbelleksiz)
+    if (opts.isImage) {
+      var cur = new Image();
+      cur.onload = function () { noneEl.textContent = ''; thumb.appendChild(cur); };
+      cur.onerror = function () { noneEl.textContent = opts.badge ? 'Wikimedia fotoğrafı kullanılıyor' : 'fotoğraf yok'; };
+      cur.src = opts.path + '?t=' + Date.now();
+    } else {
+      fetch(opts.path + '?t=' + Date.now(), { method: 'HEAD' })
+        .then(function (r) { noneEl.textContent = r.ok ? 'PDF mevcut ✓' : 'PDF yok'; })
+        .catch(function () { noneEl.textContent = 'PDF durumu bilinmiyor'; });
+    }
+
+    el.querySelector('.filebtn').onclick = function () { fileInput.click(); };
+    fileInput.onchange = function () { if (fileInput.files[0]) takeFile(fileInput.files[0]); };
+    el.addEventListener('dragover', function (e) { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', function () { el.classList.remove('dragover'); });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault(); el.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) takeFile(e.dataTransfer.files[0]);
+    });
+
+    async function takeFile(file) {
+      try {
+        if (opts.isImage) {
+          var p = await processImage(file);
+          pending = p.base64;
+          thumb.querySelectorAll('img').forEach(function (i) { i.remove(); });
+          var pv = new Image(); pv.src = p.previewUrl; thumb.appendChild(pv);
+          noneEl.textContent = '';
+          setM('Hazır (' + Math.round(p.size / 1024) + ' KB) — Kaydet\'e basın', true);
+        } else {
+          if (!/pdf$/i.test(file.name) && file.type !== 'application/pdf') throw new Error('PDF dosyası seçin');
+          pending = await fileToBase64(file);
+          setM('Hazır (' + Math.round(file.size / 1024) + ' KB) — Kaydet\'e basın', true);
+        }
+        upBtn.disabled = false;
+      } catch (e) { setM(e.message, false); }
+    }
+
+    upBtn.onclick = async function () {
+      saveCfg();
+      if (!cfg.token || !cfg.repo) return setM('Önce üstte token ve depo ayarlayın', false);
+      upBtn.disabled = true; setM('Yükleniyor…', true);
+      try {
+        await ghPut(opts.path, pending, 'Yönetim paneli: ' + opts.path + ' güncellendi');
+        setM('Kaydedildi ✓ ~1 dk içinde sitede', true);
+        log(opts.path + ' yüklendi');
+        pending = null;
+      } catch (e) { setM(e.message, false); upBtn.disabled = false; log('HATA: ' + e.message); }
+    };
+
+    delBtn.onclick = async function () {
+      saveCfg();
+      if (!cfg.token || !cfg.repo) return setM('Önce üstte token ve depo ayarlayın', false);
+      if (!confirm(opts.path + ' silinsin mi?')) return;
+      setM('Siliniyor…', true);
+      try {
+        await ghDelete(opts.path, 'Yönetim paneli: ' + opts.path + ' silindi');
+        thumb.querySelectorAll('img').forEach(function (i) { i.remove(); });
+        noneEl.textContent = opts.isImage ? (opts.badge ? 'Wikimedia fotoğrafı kullanılıyor' : 'fotoğraf yok') : 'PDF yok';
+        setM('Silindi ✓', true);
+        log(opts.path + ' silindi');
+      } catch (e) { setM(e.message, false); }
+    };
+
+    function setM(t, ok) { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+  }
+
+  // İçerikten slot listelerini kur (TR içerik referans)
+  var t = (window.CONTENT || {}).tr || {};
+  slotCard(document.getElementById('grid-hero'), {
+    id: 'hero-photo', name: 'Ana sayfa kapak (otel / Antalya panoraması)',
+    path: 'assets/img/hero-photo.webp', accept: 'image/*', isImage: true,
+  });
+  ((t.attr || {}).items || []).forEach(function (p) {
+    slotCard(document.getElementById('grid-attr'), {
+      id: 'img-' + p.id, name: p.name, path: 'assets/img/img-' + p.id + '.webp',
+      badge: WIKI[p.id] ? 'Wikimedia' : '', accept: 'image/*', isImage: true,
+    });
+  });
+  ((t.food || {}).items || []).forEach(function (f, i) {
+    slotCard(document.getElementById('grid-food'), {
+      id: 'food-dish-' + i, name: f.name, path: 'assets/img/food-dish-' + i + '.webp',
+      accept: 'image/*', isImage: true,
+    });
+  });
+  slotCard(document.getElementById('grid-pdf'), {
+    id: 'rpt-tr', name: '2025 Sürdürülebilirlik Raporu (Türkçe)',
+    path: 'assets/surdurulebilirlik-raporu-2025-tr.pdf', accept: 'application/pdf', isImage: false,
+  });
+  slotCard(document.getElementById('grid-pdf'), {
+    id: 'rpt-en', name: '2025 Sustainability Report (English)',
+    path: 'assets/surdurulebilirlik-raporu-2025-en.pdf', accept: 'application/pdf', isImage: false,
+  });
+})();
+</script>
+</body>
+</html>

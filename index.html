@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover Antalya — Baia Salima Kemer Hotel</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2317302c"/><text x="50" y="62" font-family="Georgia, serif" font-size="34" fill="%23b6905c" text-anchor="middle">DA</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="content.js"></script>
+<script src="policies-tr.js"></script>
+<script src="policies-en.js"></script>
+<script src="policies-de.js"></script>
+<script src="policies-ru.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #17302c; color: #17302c; font-family: 'Jost', sans-serif; }
+  a { color: #b6905c; text-decoration: none; }
+  a:hover { color: #d3b183; }
+  button { font-family: 'Jost', sans-serif; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* Sticky top bar */
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(23,48,44,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(182,144,92,0.3); }
+  .topbar-inner { display: flex; align-items: center; gap: 20px; padding: 12px 24px; flex-wrap: wrap; }
+  .topbar img { height: 44px; display: block; filter: brightness(1.35) saturate(0.85); }
+  .topbar nav { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font-size: 14px; letter-spacing: 0.04em; margin-right: auto; }
+  .topbar nav a { color: #e9dfc9; }
+  .topbar nav a:hover { color: #b6905c; }
+  .langs { display: flex; gap: 6px; }
+  .langs button { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; cursor: pointer; transition: all .2s; background: transparent; color: #e9dfc9; border: 1px solid rgba(182,144,92,0.45); }
+  .langs button.active { background: #b6905c; color: #17302c; border-color: #b6905c; }
+
+  /* Hero */
+  .hero { position: relative; background: #17302c; overflow: hidden; }
+  .hero-photo { position: absolute; inset: 0; opacity: 0.4; }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,48,44,0.45) 0%, rgba(23,48,44,0.85) 75%, #17302c 100%); pointer-events: none; }
+  .hero-inner { position: relative; max-width: 900px; margin: 0 auto; padding: 110px 24px 120px; text-align: center; }
+  .hero-kicker { margin: 0 0 18px; color: #b6905c; font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; }
+  .hero h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(44px, 8vw, 84px); line-height: 1.05; color: #f6f1e7; letter-spacing: 0.06em; }
+  .orn { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 26px 0; }
+  .orn .line { height: 1px; width: 70px; background: rgba(182,144,92,0.6); }
+  .orn .star { color: #b6905c; font-size: 18px; }
+  .hero-tagline { margin: 0 auto; max-width: 620px; color: #e8e1d3; font-size: 18px; font-weight: 300; line-height: 1.65; text-wrap: pretty; }
+  .hero-ctas { display: flex; gap: 16px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+  .btn-solid { background: #b6905c; color: #17302c; padding: 14px 34px; border-radius: 2px; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .btn-solid:hover { background: #d3b183; color: #17302c; }
+  .btn-ghost { border: 1px solid rgba(182,144,92,0.7); color: #e9dfc9; padding: 14px 34px; border-radius: 2px; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+  .btn-ghost:hover { border-color: #b6905c; color: #b6905c; }
+
+  /* Section scaffolding */
+  section { padding: 90px 24px; }
+  .kicker { margin: 0 0 12px; color: #96743c; font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; text-align: center; }
+  .kicker.on-dark { color: #b6905c; }
+  h2.title { margin: 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 5vw, 52px); color: #17302c; }
+  h2.title.on-dark { color: #f6f1e7; }
+  .intro { max-width: 760px; margin: 22px auto 56px; text-align: center; font-size: 17px; font-weight: 300; line-height: 1.7; color: #4d5a52; text-wrap: pretty; }
+  .intro.on-dark { color: #cfc4af; }
+
+  /* Sustainability cards */
+  #sust { background: #f6f1e7; }
+  .sust-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 22px; }
+  .sust-card { background: #fdfbf6; border: 1px solid rgba(182,144,92,0.35); padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .sust-card .icon { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(62,111,107,0.5); background: rgba(62,111,107,0.07); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #3e6f6b; }
+  .sust-card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: #17302c; }
+  .sust-card p { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: #4d5a52; text-wrap: pretty; }
+
+  /* Discover / attractions */
+  #discover { background: #fdfbf6; }
+  #discover .intro { margin-bottom: 18px; }
+  .transport-note { max-width: 700px; margin: 0 auto 56px; text-align: center; font-size: 14px; font-style: italic; color: #7d8a82; line-height: 1.6; }
+  .attr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 26px; }
+  .attr-card { background: #ffffff; border: 1px solid #e8e2d4; display: flex; flex-direction: column; overflow: hidden; }
+  .attr-media { height: 210px; position: relative; }
+  .imgslot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #ece5d3, #d9e0d8); }
+  .imgslot .label { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: #7d8a82; text-align: center; padding: 0 20px; }
+  .imgslot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .attr-body { padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .attr-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .attr-cat { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #96743c; border: 1px solid rgba(182,144,92,0.5); padding: 4px 10px; }
+  .attr-dist { font-size: 13px; color: #7d8a82; }
+  .attr-dist strong { color: #17302c; font-weight: 600; }
+  .attr-card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 600; color: #17302c; line-height: 1.15; }
+  .attr-desc { margin: 0; font-size: 14.5px; font-weight: 300; line-height: 1.65; color: #4d5a52; text-wrap: pretty; flex: 1; }
+  .attr-how { background: #f6f1e7; padding: 14px 16px; margin-top: 4px; }
+  .attr-how .lbl { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #96743c; font-weight: 600; }
+  .attr-how .txt { margin: 0; font-size: 13.5px; font-weight: 300; line-height: 1.6; color: #4d5a52; }
+
+  /* Must-do */
+  #mustdo { background: #f6f1e7; }
+  #mustdo .wrap { max-width: 1100px; }
+  #mustdo .intro { margin-bottom: 48px; }
+  .md-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 14px 40px; }
+  .md-item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(182,144,92,0.3); }
+  .md-item .check { color: #b6905c; font-size: 16px; font-weight: 600; margin-top: 1px; }
+  .md-item p { margin: 0; font-size: 15.5px; font-weight: 300; line-height: 1.6; color: #33443f; text-wrap: pretty; }
+
+  /* Rules */
+  #rules { background: #17302c; }
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 2px; background: rgba(182,144,92,0.25); border: 1px solid rgba(182,144,92,0.25); }
+  .rule { background: #1f3d38; padding: 24px 26px; display: flex; gap: 18px; align-items: flex-start; }
+  .rule .num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #b6905c; line-height: 1; min-width: 38px; }
+  .rule p { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: #e8e1d3; text-wrap: pretty; }
+
+  /* Nature */
+  #nature { background: #f6f1e7; }
+  #nature .intro { margin-bottom: 40px; }
+  .wl-list { max-width: 820px; margin: 0 auto 70px; display: flex; flex-direction: column; border-top: 1px solid rgba(182,144,92,0.4); }
+  .wl-item { display: flex; gap: 18px; align-items: flex-start; padding: 18px 8px; border-bottom: 1px solid rgba(182,144,92,0.4); }
+  .wl-item .star { color: #96743c; font-size: 16px; margin-top: 2px; }
+  .wl-item p { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.6; color: #33443f; text-wrap: pretty; }
+  .inv-wrap { max-width: 1080px; margin: 0 auto; }
+  .inv-wrap h3 { margin: 0 0 14px; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.6vw, 38px); font-weight: 600; color: #17302c; }
+  .inv-intro { max-width: 760px; margin: 0 auto 40px; text-align: center; font-size: 16px; font-weight: 300; line-height: 1.7; color: #4d5a52; text-wrap: pretty; }
+  .species-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 24px; }
+  .species { background: #17302c; padding: 34px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .species h4 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #f6f1e7; }
+  .species .sci { margin: 4px 0 0; font-size: 13px; font-style: italic; color: #b6905c; letter-spacing: 0.04em; }
+  .species .origin { margin: 0; font-size: 14px; color: #93a69e; }
+  .species .traits { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.6; color: #e8e1d3; }
+  .species .risks { display: flex; flex-direction: column; gap: 10px; }
+  .species .risk { display: flex; gap: 12px; align-items: flex-start; }
+  .species .risk .warn { color: #d97b66; font-size: 15px; margin-top: 1px; }
+  .species .risk p { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.6; color: #d5cab4; }
+  .species .advice { margin: 6px 0 0; padding-top: 14px; border-top: 1px solid rgba(182,144,92,0.35); font-size: 14.5px; font-weight: 500; color: #d3b183; letter-spacing: 0.02em; }
+
+  /* Beach */
+  #beach { background: #fdfbf6; }
+  .beach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 22px; }
+  .beach-card { border: 1px solid #e8e2d4; background: #ffffff; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .beach-card .bar { width: 34px; height: 2px; background: linear-gradient(90deg, #3e6f6b, #b6905c); }
+  .beach-card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 600; color: #17302c; line-height: 1.2; }
+  .beach-card p { margin: 0; font-size: 14.5px; font-weight: 300; line-height: 1.6; color: #4d5a52; text-wrap: pretty; }
+
+  /* Food */
+  #food { background: #f6f1e7; }
+  .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 22px; }
+  .food-card { background: #fdfbf6; border: 1px solid rgba(182,144,92,0.35); overflow: hidden; display: flex; flex-direction: column; }
+  .food-media { height: 170px; position: relative; }
+  .food-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; }
+  .food-card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; color: #17302c; }
+  .food-card p { margin: 0; font-size: 14.5px; font-weight: 300; line-height: 1.6; color: #4d5a52; text-wrap: pretty; }
+
+  /* Policies */
+  #policies { background: #f6f1e7; border-top: 1px solid rgba(182,144,92,0.25); }
+  #policies .wrap { max-width: 920px; }
+  #policies .intro { margin-bottom: 48px; }
+  .pol-list { display: flex; flex-direction: column; gap: 12px; }
+  .pol-item { border: 1px solid rgba(182,144,92,0.4); background: #fdfbf6; }
+  .pol-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 26px; background: transparent; border: none; cursor: pointer; text-align: left; }
+  .pol-toggle .ttl { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 600; color: #17302c; line-height: 1.25; }
+  .pol-toggle .chev { color: #96743c; font-size: 22px; font-weight: 300; flex-shrink: 0; }
+  .pol-body { padding: 2px 26px 26px; display: flex; flex-direction: column; gap: 13px; border-top: 1px solid rgba(182,144,92,0.25); }
+  .pol-body .spacer { height: 8px; }
+  .pol-point { display: flex; gap: 14px; align-items: flex-start; }
+  .pol-point .star { color: #b6905c; font-size: 13px; margin-top: 4px; }
+  .pol-point p { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: #4d5a52; text-wrap: pretty; }
+  .pol-signed { margin: 10px 0 0; text-align: right; font-size: 13.5px; font-style: italic; color: #7d8a82; }
+  .report { margin-top: 56px; background: #17302c; padding: 40px 36px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+  .report .info { max-width: 560px; }
+  .report .rk { margin: 0 0 8px; color: #b6905c; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; }
+  .report h3 { margin: 0 0 10px; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #f6f1e7; line-height: 1.15; }
+  .report .rd { margin: 0; font-size: 14.5px; font-weight: 300; line-height: 1.65; color: #c8d2cb; text-wrap: pretty; }
+  .report .btns { display: flex; flex-direction: column; gap: 12px; align-items: stretch; min-width: 260px; }
+  .report .btn-tr { background: #b6905c; color: #17302c; padding: 14px 30px; text-align: center; font-size: 13.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .report .btn-tr:hover { background: #d3b183; color: #17302c; }
+  .report .btn-en { border: 1px solid rgba(182,144,92,0.7); color: #e9dfc9; padding: 13px 30px; text-align: center; font-size: 13.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+  .report .btn-en:hover { border-color: #b6905c; color: #d3b183; }
+
+  /* Footer */
+  footer { background: #17302c; padding: 70px 24px 36px; }
+  .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px; align-items: start; }
+  .foot-brand { display: flex; flex-direction: column; gap: 16px; }
+  .foot-brand img { height: 54px; display: block; width: fit-content; filter: brightness(1.35) saturate(0.85); }
+  .foot-brand p { margin: 0; max-width: 340px; font-size: 13.5px; font-weight: 300; line-height: 1.7; color: #93a69e; text-wrap: pretty; }
+  .foot-contact { display: flex; flex-direction: column; gap: 10px; }
+  .foot-contact h3 { margin: 0 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: #f6f1e7; }
+  .foot-contact p { margin: 0; font-size: 14.5px; font-weight: 300; color: #cfc4af; }
+  .foot-contact a { font-size: 14.5px; }
+  .foot-feedback { display: flex; flex-direction: column; gap: 10px; }
+  .foot-feedback h3 { margin: 0 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: #f6f1e7; }
+  .foot-feedback p { margin: 0; max-width: 340px; font-size: 13.5px; font-weight: 300; line-height: 1.7; color: #cfc4af; text-wrap: pretty; }
+  .foot-gstc { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .foot-gstc .orn { margin: 0; justify-content: flex-start; }
+  .foot-gstc .orn .line { width: 40px; }
+  .foot-gstc .orn .star { font-size: 14px; }
+  .foot-gstc .tag { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #b6905c; }
+  .foot-bottom { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(182,144,92,0.2); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot-bottom p { margin: 0; font-size: 13px; color: #6f827b; }
+</style>
+</head>
+<body>
+
+<div style="background:#fdfbf6">
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top"><img src="assets/logo.png" alt="Baia Salima Kemer"></a>
+      <nav id="nav"></nav>
+      <div class="langs" id="langs"></div>
+    </div>
+  </div>
+
+  <header id="top" class="hero">
+    <div class="hero-photo"><img src="assets/img/hero-photo.webp" alt="" onerror="this.remove()"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker" data-t="hero.welcome"></p>
+      <h1 data-t="hero.title"></h1>
+      <div class="orn"><span class="line"></span><span class="star">✦</span><span class="line"></span></div>
+      <p class="hero-tagline" data-t="hero.tagline"></p>
+      <div class="hero-ctas">
+        <a href="#discover" class="btn-solid" data-t="hero.cta1"></a>
+        <a href="#sust" class="btn-ghost" data-t="hero.cta2"></a>
+      </div>
+    </div>
+  </header>
+
+  <section id="sust">
+    <div class="wrap">
+      <p class="kicker" data-t="sust.kicker"></p>
+      <h2 class="title" data-t="sust.title"></h2>
+      <p class="intro" data-t="sust.intro"></p>
+      <div class="sust-grid" id="sust-grid"></div>
+    </div>
+  </section>
+
+  <section id="discover">
+    <div class="wrap">
+      <p class="kicker" data-t="attr.kicker"></p>
+      <h2 class="title" data-t="attr.title"></h2>
+      <p class="intro" data-t="attr.intro"></p>
+      <p class="transport-note" data-t="transportNote"></p>
+      <div class="attr-grid" id="attr-grid"></div>
+    </div>
+  </section>
+
+  <section id="mustdo">
+    <div class="wrap">
+      <p class="kicker" data-t="mustdo.kicker"></p>
+      <h2 class="title" data-t="mustdo.title"></h2>
+      <p class="intro" data-t="mustdo.intro"></p>
+      <div class="md-grid" id="md-grid"></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <p class="kicker on-dark" data-t="rules.kicker"></p>
+      <h2 class="title on-dark" data-t="rules.title"></h2>
+      <p class="intro on-dark" data-t="rules.intro"></p>
+      <div class="rules-grid" id="rules-grid"></div>
+    </div>
+  </section>
+
+  <section id="nature">
+    <div class="wrap">
+      <p class="kicker" data-t="nature.kicker"></p>
+      <h2 class="title" data-t="nature.title"></h2>
+      <p class="intro" data-t="nature.wlIntro"></p>
+      <div class="wl-list" id="wl-list"></div>
+      <div class="inv-wrap">
+        <h3 data-t="nature.invTitle"></h3>
+        <p class="inv-intro" data-t="nature.invIntro"></p>
+        <div class="species-grid" id="species-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beach">
+    <div class="wrap">
+      <p class="kicker" data-t="beach.kicker"></p>
+      <h2 class="title" data-t="beach.title"></h2>
+      <p class="intro" data-t="beach.intro"></p>
+      <div class="beach-grid" id="beach-grid"></div>
+    </div>
+  </section>
+
+  <section id="food">
+    <div class="wrap">
+      <p class="kicker" data-t="food.kicker"></p>
+      <h2 class="title" data-t="food.title"></h2>
+      <p class="intro" data-t="food.intro"></p>
+      <div class="food-grid" id="food-grid"></div>
+    </div>
+  </section>
+
+  <section id="policies">
+    <div class="wrap">
+      <p class="kicker" id="pol-kicker"></p>
+      <h2 class="title" id="pol-title"></h2>
+      <p class="intro" id="pol-intro"></p>
+      <div class="pol-list" id="pol-list"></div>
+      <div class="report">
+        <div class="info">
+          <p class="rk">GSTC · <span id="rpt-kicker"></span></p>
+          <h3 id="rpt-title"></h3>
+          <p class="rd" id="rpt-desc"></p>
+        </div>
+        <div class="btns">
+          <a class="btn-tr" href="assets/surdurulebilirlik-raporu-2025-tr.pdf" target="_blank" rel="noopener" id="rpt-btn-tr"></a>
+          <a class="btn-en" href="assets/surdurulebilirlik-raporu-2025-en.pdf" target="_blank" rel="noopener" id="rpt-btn-en"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="assets/logo.png" alt="Baia Salima Kemer">
+          <p data-t="footer.gstc"></p>
+        </div>
+        <div class="foot-contact">
+          <h3 data-t="footer.contactTitle"></h3>
+          <p data-t="footer.address"></p>
+          <a id="foot-phone" href="tel:+908508502242" data-t="footer.phone"></a>
+          <a id="foot-email" href="mailto:baiakemer@baiahotels.com" data-t="footer.email"></a>
+          <a href="https://www.baiahotels.com/salimakemer" target="_blank" rel="noopener" data-t="footer.web"></a>
+          <p data-t="footer.social"></p>
+        </div>
+        <div class="foot-feedback">
+          <h3 data-t="footer.feedbackTitle"></h3>
+          <p data-t="footer.feedback"></p>
+        </div>
+        <div class="foot-gstc">
+          <div class="orn"><span class="line"></span><span class="star">✦</span><span class="line"></span></div>
+          <p class="tag">GSTC · Sustainable Tourism</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 <span data-t="footer.rights"></span></p>
+        <p>Kemer · Antalya · Türkiye</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var SUPPORTED = ['tr', 'en', 'de', 'ru'];
+  var PHOTOS = {
+    goynuk: 'Göynük Kanyon Kemer Antalya Turkey.jpg',
+    phaselis: 'Phaselis bay 2.JPG',
+    tahtali: 'Cable car of the mysterious mountain of Olympus ^A.kiyga - panoramio.jpg',
+    aspendos: 'Tepeden Aspendos Antik Tiyatrosu.jpg',
+    perge: 'Perge city overview.jpg',
+    kaleici: 'Kaleiçi Limanı.jpg',
+    duden: 'Lower Duden Falls.jpg',
+    museums: 'Antalya Kaleici museum 2012 5796.jpg',
+  };
+
+  var state = { lang: 'tr', openPolicy: null };
+
+  function detectLang() {
+    var saved = null;
+    try { saved = localStorage.getItem('ba_lang'); } catch (e) {}
+    if (SUPPORTED.indexOf(saved) !== -1) return saved;
+    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return SUPPORTED.indexOf(nav) !== -1 ? nav : 'en';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function get(obj, path) {
+    var parts = path.split('.');
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null) return '';
+      cur = cur[parts[i]];
+    }
+    return cur == null ? '' : cur;
+  }
+
+  function slot(id, label, extraImg) {
+    // Yerel fotoğraf (assets/img/<id>.webp) en üstte: varsa Wikimedia fotoğrafını örter
+    return '<div class="imgslot" id="slot-' + esc(id) + '">' +
+      '<span class="label">' + esc(label) + '</span>' +
+      (extraImg || '') +
+      '<img src="assets/img/' + esc(id) + '.webp" alt="' + esc(label) + '" loading="lazy" onerror="this.remove()">' +
+      '</div>';
+  }
+
+  function render() {
+    var lang = state.lang;
+    var t = (window.CONTENT || {})[lang] || (window.CONTENT || {}).tr || {};
+    document.documentElement.lang = lang;
+
+    // Simple text bindings
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      el.textContent = get(t, el.getAttribute('data-t'));
+    });
+
+    // Nav
+    var navT = t.nav || {};
+    var navLinks = [
+      ['#discover', navT.discover], ['#sust', navT.sust], ['#rules', navT.rules],
+      ['#nature', navT.nature], ['#beach', navT.beach], ['#food', navT.food],
+      ['#policies', navT.policies], ['#contact', navT.contact],
+    ];
+    document.getElementById('nav').innerHTML = navLinks.map(function (l) {
+      return '<a href="' + l[0] + '">' + esc(l[1]) + '</a>';
+    }).join('');
+
+    // Language buttons
+    var langsEl = document.getElementById('langs');
+    langsEl.innerHTML = (window.LANGS || []).map(function (l) {
+      return '<button type="button" data-lang="' + esc(l.code) + '" class="' + (l.code === lang ? 'active' : '') + '" aria-pressed="' + (l.code === lang) + '">' + esc(l.label) + '</button>';
+    }).join('');
+
+    // Sustainability cards
+    document.getElementById('sust-grid').innerHTML = ((t.sust || {}).cards || []).map(function (c) {
+      return '<div class="sust-card"><div class="icon">' + esc(c.icon) + '</div>' +
+        '<h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p></div>';
+    }).join('');
+
+    // Attractions
+    var attr = t.attr || {};
+    document.getElementById('attr-grid').innerHTML = (attr.items || []).map(function (p) {
+      var wiki = PHOTOS[p.id]
+        ? '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(PHOTOS[p.id]) + '?width=900" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">'
+        : '';
+      return '<article class="attr-card">' +
+        '<div class="attr-media">' + slot('img-' + p.id, p.name, wiki) + '</div>' +
+        '<div class="attr-body">' +
+          '<div class="attr-meta"><span class="attr-cat">' + esc(p.cat) + '</span>' +
+          '<span class="attr-dist">' + esc(attr.distLabel) + ': <strong>' + esc(p.dist) + '</strong></span></div>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p class="attr-desc">' + esc(p.desc) + '</p>' +
+          '<div class="attr-how"><p class="lbl">' + esc(attr.howLabel) + '</p><p class="txt">' + esc(p.how) + '</p></div>' +
+        '</div></article>';
+    }).join('');
+
+    // Must-do
+    var md = t.mustdo || {};
+    document.getElementById('md-grid').innerHTML = (md.items || []).map(function (text) {
+      return '<div class="md-item"><span class="check">✓</span><p>' + esc(text) + '</p></div>';
+    }).join('');
+
+    // Rules
+    document.getElementById('rules-grid').innerHTML = ((t.rules || {}).items || []).map(function (text, i) {
+      var num = String(i + 1);
+      if (num.length < 2) num = '0' + num;
+      return '<div class="rule"><span class="num">' + num + '</span><p>' + esc(text) + '</p></div>';
+    }).join('');
+
+    // Nature: wildlife + invasive species
+    document.getElementById('wl-list').innerHTML = ((t.nature || {}).wlItems || []).map(function (text) {
+      return '<div class="wl-item"><span class="star">✦</span><p>' + esc(text) + '</p></div>';
+    }).join('');
+    document.getElementById('species-grid').innerHTML = ((t.nature || {}).species || []).map(function (s) {
+      return '<div class="species">' +
+        '<div><h4>' + esc(s.name) + '</h4><p class="sci">' + esc(s.sci) + '</p></div>' +
+        '<p class="origin">' + esc(s.origin) + '</p>' +
+        '<p class="traits">' + esc(s.traits) + '</p>' +
+        '<div class="risks">' + (s.risks || []).map(function (r) {
+          return '<div class="risk"><span class="warn">⚠</span><p>' + esc(r) + '</p></div>';
+        }).join('') + '</div>' +
+        '<p class="advice">' + esc(s.advice) + '</p></div>';
+    }).join('');
+
+    // Beach
+    document.getElementById('beach-grid').innerHTML = ((t.beach || {}).items || []).map(function (b) {
+      return '<div class="beach-card"><span class="bar"></span><h3>' + esc(b.t) + '</h3><p>' + esc(b.d) + '</p></div>';
+    }).join('');
+
+    // Food
+    document.getElementById('food-grid').innerHTML = ((t.food || {}).items || []).map(function (f, i) {
+      return '<div class="food-card">' +
+        '<div class="food-media">' + slot('food-dish-' + i, f.name) + '</div>' +
+        '<div class="food-body"><h3>' + esc(f.name) + '</h3><p>' + esc(f.d) + '</p></div></div>';
+    }).join('');
+
+    // Policies
+    var P = (window.POLICIES || {})[lang] || { meta: {}, items: [] };
+    var meta = P.meta || {};
+    document.getElementById('pol-kicker').textContent = meta.kicker || '';
+    document.getElementById('pol-title').textContent = meta.title || '';
+    document.getElementById('pol-intro').textContent = meta.intro || '';
+    var signed = [meta.signedBy, meta.signedTitle, meta.rev].filter(Boolean).join(' · ');
+    document.getElementById('pol-list').innerHTML = (P.items || []).map(function (p) {
+      var open = state.openPolicy === p.id;
+      return '<div class="pol-item">' +
+        '<button type="button" class="pol-toggle" data-policy="' + esc(p.id) + '" aria-expanded="' + open + '">' +
+          '<span class="ttl">' + esc(p.title) + '</span><span class="chev">' + (open ? '−' : '+') + '</span></button>' +
+        (open
+          ? '<div class="pol-body"><div class="spacer"></div>' +
+            (p.body || []).map(function (text) {
+              return '<div class="pol-point"><span class="star">✦</span><p>' + esc(text) + '</p></div>';
+            }).join('') +
+            '<p class="pol-signed">' + esc(signed) + '</p></div>'
+          : '') +
+        '</div>';
+    }).join('');
+
+    // Report block
+    var RPT = {
+      tr: { kicker: 'Sürdürülebilir Turizm', title: '2025 Sürdürülebilirlik Raporu', desc: 'GSTC Endüstri Kriterleri çerçevesinde hazırlanan yıllık raporumuz; enerji, su, atık, emisyon verilerimizi ve 2026 hedeflerimizi şeffaf biçimde paylaşır.', btnTr: 'Türkçe Rapor (PDF)', btnEn: 'English Report (PDF)' },
+      en: { kicker: 'Sustainable Tourism', title: '2025 Sustainability Report', desc: 'Our annual report, structured around the GSTC Industry Criteria, transparently shares our energy, water, waste and emissions data and our 2026 targets.', btnTr: 'Turkish Report (PDF)', btnEn: 'English Report (PDF)' },
+      de: { kicker: 'Nachhaltiger Tourismus', title: 'Nachhaltigkeitsbericht 2025', desc: 'Unser Jahresbericht nach den GSTC-Industriekriterien legt unsere Energie-, Wasser-, Abfall- und Emissionsdaten sowie unsere Ziele für 2026 transparent dar.', btnTr: 'Bericht (PDF · Türkisch)', btnEn: 'Bericht (PDF · Englisch)' },
+      ru: { kicker: 'Устойчивый туризм', title: 'Отчёт об устойчивом развитии 2025', desc: 'Наш годовой отчёт по критериям GSTC прозрачно представляет данные по энергии, воде, отходам и выбросам, а также цели на 2026 год.', btnTr: 'Отчёт (PDF · турецкий)', btnEn: 'Отчёт (PDF · английский)' },
+    };
+    var rpt = RPT[lang] || RPT.en;
+    document.getElementById('rpt-kicker').textContent = rpt.kicker;
+    document.getElementById('rpt-title').textContent = rpt.title;
+    document.getElementById('rpt-desc').textContent = rpt.desc;
+    document.getElementById('rpt-btn-tr').textContent = rpt.btnTr;
+    document.getElementById('rpt-btn-en').textContent = rpt.btnEn;
+
+    // PDF'i mevcut olmayan rapor düğmesini gizle (dosya eklenince kendiliğinden görünür)
+    ['rpt-btn-tr', 'rpt-btn-en'].forEach(function (id) {
+      var a = document.getElementById(id);
+      fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+        a.style.display = r.ok ? '' : 'none';
+      }).catch(function () {});
+    });
+  }
+
+  // Event delegation: language switch + policy accordion
+  document.addEventListener('click', function (e) {
+    var langBtn = e.target.closest('[data-lang]');
+    if (langBtn) {
+      state.lang = langBtn.getAttribute('data-lang');
+      try { localStorage.setItem('ba_lang', state.lang); } catch (err) {}
+      render();
+      return;
+    }
+    var polBtn = e.target.closest('[data-policy]');
+    if (polBtn) {
+      var id = polBtn.getAttribute('data-policy');
+      var wasOpen = state.openPolicy === id;
+      state.openPolicy = wasOpen ? null : id;
+      render();
+      if (!wasOpen) {
+        var opened = document.querySelector('[data-policy="' + id + '"]');
+        if (opened) opened.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  });
+
+  state.lang = detectLang();
+  render();
+})();
+</script>
+</body>
+</html>
